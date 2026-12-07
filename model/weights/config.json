@@ -1,0 +1,39 @@
+{
+ "arch": "convnext_atto.d2_in1k",
+ "classes": [
+  "altair",
+  "deneb",
+  "hadar",
+  "naos",
+  "vega"
+ ],
+ "score": "multiview_median",
+ "views": [
+  "base",
+  "galaxy",
+  "zoom_in",
+  "smooth",
+  "zoom_out"
+ ],
+ "k": 10,
+ "threshold": 0.8787,
+ "frr": 0.08,
+ "seen_quantile": 0.9297916666666666,
+ "calib_folds": [
+  0,
+  1,
+  2
+ ],
+ "n_params": 3376125,
+ "source": "work/runs/tmart/fold-1.pt (all 10,000 training images)",
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ]
+}

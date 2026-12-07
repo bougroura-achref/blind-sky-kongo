@@ -1,0 +1,10 @@
+# Python 3.12.10, CUDA 12.4
+torch==2.6.0
+torchvision==0.21.0
+timm==1.0.31
+numpy==2.5.4
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.18.1
+safetensors==0.8.0
+Pillow==13.0.0
