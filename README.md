@@ -11,8 +11,6 @@ test image on its own.
 | **Unknown detection** | Mahalanobis + density-aware kNN against a bank of training features, median over 5 test-time views |
 | **Inference** | one image at a time, about 0.5 s per image on a laptop GPU |
 
-![leaderboard history](docs/figures/05_leaderboard.png)
-
 ---
 
 ## The problem
