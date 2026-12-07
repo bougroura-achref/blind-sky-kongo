@@ -23,12 +23,8 @@ test image on its own.
 - Public pretrained checkpoints allowed; training images only.
 - **Each test image used for inference only, one at a time**: no test-time adaptation, clustering or score normalisation over the test set.
 
-![classes](docs/figures/01_class_counts.png)
-
 The galaxies are centred and the class means look almost identical, so the class lies in **fine shape details**
 (elongated discs, compact cores, spirals, irregular structure), not in global brightness or colour.
-
-![mean images](docs/figures/04_mean_images.png)
 
 ## Our approach
 
@@ -54,9 +50,7 @@ image ──► 5 views ──► ConvNeXt-Atto (×8 rotations/flips) ──► 
 3. **Multi-view vote.** Each test image is scored in 5 views: original, galaxy-only (surrounding lights replaced by sky), zoom in, zoom out, smoothed. The **median** score is used.
 4. **Calibrate the threshold on training data only.** Three fold models measure which quantile of training-image scores corresponds to an **8% false-reject rate** on held-out images. That quantile is applied to the model trained on all 10,000 images.
 
-When a class is hidden during training, the model maps it onto its look-alikes, which is the core difficulty:
-
-![where a hidden class goes](docs/figures/09_hidden_class_absorption.png)
+**The core difficulty:** when a class is hidden during training, the model maps it onto its look-alikes. For example, when naos is hidden, 98% of naos images are classified as vega.
 
 ## What worked and what did not
 
@@ -81,8 +75,6 @@ When a class is hidden during training, the model maps it onto its look-alikes, 
 - other unknown scores: ViM, relative Mahalanobis, multi-layer features;
 - averaging the weights of two seeds.
 
-![all experiments](docs/figures/08_experiments.png)
-
 **Lessons:**
 1. **Seed noise is large.** The same recipe with another random seed moves the hidden-class score by 0.03–0.06. Always test several seeds.
 2. **Leave-one-class-out validation** (hide a class, try to detect it) is the right offline test. Even so, it **did not predict leaderboard changes smaller than about ±0.02**, because the test images are "dirtier" than the training images.
@@ -95,7 +87,6 @@ When a class is hidden during training, the model maps it onto its look-alikes, 
 ├── inference/         predict.sh, predict_final.py (per-image inference)
 ├── shared/            common.py, mask_cache.py (galaxy-only view), multiview.py (unknown score + calibration)
 ├── model/weights/     model.safetensors (3,376,125 params), knn_bank.safetensors (training features), config.json
-├── docs/figures/      figures used in this README
 └── requirements.txt
 ```
 
