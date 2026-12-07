@@ -1,10 +1,5 @@
-# competition data (not redistributable) and generated files
-train/
-test/
-train.csv
-test.csv
+# generated files
 work/
 submission/
-*.csv
 __pycache__/
 *.pyc

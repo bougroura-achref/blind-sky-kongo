@@ -86,12 +86,14 @@ image ──► 5 views ──► ConvNeXt-Atto (×8 rotations/flips) ──► 
 ├── training/          train.sh, prepare.py (folds + image cache), train_timm.py (fine-tuning + augmentation)
 ├── inference/         predict.sh, predict_final.py (per-image inference)
 ├── shared/            common.py, mask_cache.py (galaxy-only view), multiview.py (unknown score + calibration)
+├── train/, train.csv  10,000 training images + labels
+├── test/, test.csv    5,358 test images + ids (sample_submission.csv shows the format)
 ├── model/weights/     model.safetensors (3,376,125 params), knn_bank.safetensors (training features), config.json
 └── requirements.txt
 ```
 
 ## Usage
-The competition data is **not included**. Put `train.csv`, `test.csv`, `train/` and `test/` in the repository root.
+The competition data is included: `train/` (10,000 labelled images, labels in `train.csv`), `test/` (5,358 images, ids in `test.csv`) and `sample_submission.csv`.
 
 ```bash
 pip install -r requirements.txt               # Python 3.12, PyTorch 2.6 (CUDA 12.4), timm 1.0.31
